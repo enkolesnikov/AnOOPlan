@@ -1,7 +1,7 @@
 {
   "name": "anooplan",
-  "version": "3.3.0",
-  "androidVersionCode": 53,
+  "version": "3.3.1",
+  "androidVersionCode": 54,
   "private": true,
   "type": "module",
   "scripts": {

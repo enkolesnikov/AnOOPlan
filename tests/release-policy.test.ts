@@ -69,4 +69,10 @@ test('офлайн-контракт манифеста и версия из pack
   // а сборка шаблона из данных — ровно то, на что указывал CodeQL (js/incomplete-sanitization).
   assert.ok(manifest.includes(`android:versionName="${pkg.version}"`), 'versionName совпадает с package.json');
   assert.ok(manifest.includes(`android:versionCode="${pkg.androidVersionCode}"`), 'versionCode совпадает с package.json');
+  const lock = JSON.parse(read('package-lock.json')) as {
+    version: string;
+    packages: Record<string, { version?: string }>;
+  };
+  assert.equal(lock.version, pkg.version, 'корневая версия package-lock совпадает с package.json');
+  assert.equal(lock.packages['']?.version, pkg.version, 'версия корневого пакета в lock-файле совпадает с package.json');
 });
