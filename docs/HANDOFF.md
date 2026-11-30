@@ -14,8 +14,8 @@
 - Сайт: <https://enkolesnikov.github.io/AnOOPlan/> — лендинг с возможностями и скриншотами.
 - Веб-версия: <https://enkolesnikov.github.io/AnOOPlan/app/> — та же сборка, что и APK; публикуется
   автоматически при изменениях приложения (ручной `workflow_dispatch` сохранён).
-- Текущая версия: **3.3.0**, versionCode 53, `com.anooplan.app`, minSdk 24, targetSdk 35.
-  WebView 98+, **580** юнит-тестов + смоук happy-dom + 11 E2E + замер perf 2000 сегментов.
+- Текущая версия: **3.3.1**, versionCode 54, `com.anooplan.app`, minSdk 24, targetSdk 35.
+  WebView 98+, **587** юнит-тестов + смоук happy-dom + 11 E2E + 4 visual + замер perf 2000 сегментов.
 - Возможности: PDF-планы и калибровка, оборудование с иконками и цветом, трассы, кабели и автопрокладка,
   журнал, справочник цен и смета с коммерческим предложением, печатные формы (титул, оглавление,
   штамп ГОСТ, лист изменений), печать выбранных разделов, обмен PDF/XLSX и проектом `.anooplan`,
@@ -31,9 +31,13 @@
 - **Доступность:** системный размер шрифта Android (textZoom 85–160 %), тёмная тема, высокий контраст,
   reduced-motion; бюджет памяти рендера плана — 8 Мпикс с предупреждением.
 - Подпись: SHA-256 сертификата `6431374cf6a7d385c4c47f0f2bf54fcb5ee5b2c7120f057b18c4062af92fe097`.
-- Текущий релиз: [v3.3.0 «Здания и телефония»](https://github.com/enkolesnikov/AnOOPlan/releases/tag/v3.3.0) —
-  подписанный APK `AnOOPlan-3.3.0.apk` (versionCode 53, 1 633 059 Б, сборка раннера
+- Текущий релиз: [v3.3.1 «УГО межэтажных стояков»](https://github.com/enkolesnikov/AnOOPlan/releases/tag/v3.3.1) —
+  подписанный APK `AnOOPlan-3.3.1.apk` (versionCode 54, 1 633 059 Б, сборка раннера
   `android-release.yml` по тегу; SHA-256 скачанного ассета
+  `ff5eb1acdebb10667e0f68642e1a1977e9e6306f1fb0c42c58ca960820b86733`),
+  заметки — [RELEASE-NOTES-3.3.1.md](RELEASE-NOTES-3.3.1.md).
+- Предыдущий релиз: [v3.3.0 «Здания и телефония»](https://github.com/enkolesnikov/AnOOPlan/releases/tag/v3.3.0) —
+  подписанный APK `AnOOPlan-3.3.0.apk` (versionCode 53, 1 633 059 Б, SHA-256 скачанного ассета
   `c241b690ad1993f756103c08bdde062ea3f5312b68e108302194f6de537ad0e9`),
   заметки — [RELEASE-NOTES-3.3.0.md](RELEASE-NOTES-3.3.0.md).
 - Предыдущий релиз: [v3.2.0 «Полная смета»](https://github.com/enkolesnikov/AnOOPlan/releases/tag/v3.2.0) —
@@ -63,6 +67,34 @@
   отчёт — [REPORT-2.10.0.md](REPORT-2.10.0.md).
 - Предыдущий релиз: [v2.9.1 «Точность и скорость»](https://github.com/enkolesnikov/AnOOPlan/releases/tag/v2.9.1) —
   APK `AnOOPlan-2.9.1.apk` (versionCode 46, 1 612 488 Б, SHA-256 `926779d9…ca48d9`).
+
+### Состояние на 2026-11-30 (3.3.1, патч)
+
+- **3.3.1 «УГО межэтажных стояков» выпущен** (коммит фичи `b98f71e`, версия `e58bf08`, тег
+  `v3.3.1`). Новый общий `src/riser-symbol.ts`: круг со стрелкой на интерактивном плане и в PDF;
+  направление — по отметкам этажей, при равных/неизвестных — двойная стрелка. Сквозной тест
+  подтверждает маршрут «этаж 1 → стояк → этаж 2» и расчёт кабеля. Версия корня `package-lock.json`
+  синхронизирована; добавлен release-страж и четыре Windows-визуальных эталона. Функции 3.4.0
+  в патч не входили.
+- **Проверки:** 587 юнит-тестов (586 pass, 1 штатный skip), смоук, tsc/ESLint, покрытие
+  93,29/88,45/94,98 %, 11 E2E, 4 visual, секреты — зелёные; JS 504,8/600 КБ, CSS 46,4/60 КБ,
+  `npm audit` — 0 уязвимостей. Локальный knip упал на выделении служебного буфера 6 ГиB
+  (`oxc-parser`, RangeError), а не на находках; обязательный knip в Linux CI прошёл.
+- **GitHub:** `CI`, `deploy`, `CodeQL`, `Gitleaks` для `e58bf08` и `Android Release` для тега —
+  success. Release `v3.3.1` публичный, APK + SHA + 3 скриншота приложены; описание восстановлено
+  из `RELEASE-NOTES-3.3.1.md` после срезания markdown-заголовков аннотации. Скачанный раннерный
+  APK: SHA-256 `ff5eb1acdebb10667e0f68642e1a1977e9e6306f1fb0c42c58ca960820b86733`, 1 633 059 Б,
+  versionCode 54, только `VIBRATE`, сертификат прежний; установлен и запущен на эмуляторе.
+- **Приёмка Android 15:** локальный APK установлен, демо открыт, стояк добавлен через свойства
+  трассы; на плане найдены УГО `data-direction="up"`, скриншоты `3.3.1-main.png`,
+  `3.3.1-demo.png`, `3.3.1-riser.png` приложены к Release. AAB 1 609 216 Б, локальный SHA-256
+  `c637be23b1f249bbdccedefda3b8fd17cffa7f3938cfdfc61b508a3c3272840d`; `jarsigner`,
+  `bundletool validate` и universal APK проверены.
+- **RuStore:** versionId `2064991193`, AAB 3.3.1 (54) загружен и отправлен на модерацию;
+  фактический статус `MODERATION`, `publishType=INSTANTLY`, `partialValue=100`. Это ещё не
+  публикация: ждать `ACTIVE`. 3.0.1 (50) — `ACTIVE`, 2.8.5 (44) — `PREVIOUS_ACTIVE`.
+  До commit API показывал пустой `packages` — по официальной документации загруженный файл скрыт
+  до отправки; после commit пакет 3.3.1 (54) подтверждён в detail.
 
 ### Состояние на 2026-11-24 (3.3.0, релиз)
 

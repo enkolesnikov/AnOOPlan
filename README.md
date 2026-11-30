@@ -11,22 +11,22 @@ PDF-план здания, расставьте оборудование (кам
 </p>
 
 <p align="center">
-  <a href="https://github.com/enkolesnikov/AnOOPlan/releases/latest"><img alt="Скачать APK" src="https://img.shields.io/badge/скачать-APK_3.3.0-2ea043?logo=android&logoColor=white"></a>
+  <a href="https://github.com/enkolesnikov/AnOOPlan/releases/latest"><img alt="Скачать APK" src="https://img.shields.io/badge/скачать-APK_3.3.1-2ea043?logo=android&logoColor=white"></a>
   <a href="https://enkolesnikov.github.io/AnOOPlan/app/"><img alt="Веб-версия" src="https://img.shields.io/badge/веб--версия-открыть-38c6c9"></a>
   <a href="https://enkolesnikov.github.io/AnOOPlan/"><img alt="Сайт" src="https://img.shields.io/badge/сайт-открыть-122936"></a>
   <a href="docs/HANDOFF.md"><img alt="Документация" src="https://img.shields.io/badge/документация-HANDOFF-6e7781"></a>
 </p>
 
-<p align="center"><b>Версия 3.3.0 · APK 1 633 059 Б (1,6 МБ) · Android 7.0+</b></p>
+<p align="center"><b>Версия 3.3.1 · APK 1 633 059 Б (1,6 МБ) · Android 7.0+</b></p>
 
 <p align="center"><img src="docs/store/screenshots/01-plan.png" width="240" alt="План этажа с кабельными трассами и длинами сегментов"></p>
 
 ## Скачать и установить
 
 - **APK:** [последний релиз](https://github.com/enkolesnikov/AnOOPlan/releases/latest) —
-  `AnOOPlan-3.3.0.apk`, около **1,6 МБ** (1 633 059 Б), Android 7.0+ (minSdk 24, targetSdk 35,
+  `AnOOPlan-3.3.1.apk`, около **1,6 МБ** (1 633 059 Б), Android 7.0+ (minSdk 24, targetSdk 35,
   WebView 98+), без интернета и аналитики. SHA-256:
-  `c241b690ad1993f756103c08bdde062ea3f5312b68e108302194f6de537ad0e9`.
+  `ff5eb1acdebb10667e0f68642e1a1977e9e6306f1fb0c42c58ca960820b86733`.
 - **Сайт:** [enkolesnikov.github.io/AnOOPlan](https://enkolesnikov.github.io/AnOOPlan/) —
   возможности, скриншоты и загрузка.
 - **Веб-версия:** [enkolesnikov.github.io/AnOOPlan/app/](https://enkolesnikov.github.io/AnOOPlan/app/) —
@@ -78,7 +78,18 @@ PDF-план здания, расставьте оборудование (кам
 - CSP в `index.html`; внешние шрифты и CDN не используются.
 - Локальный сервер (`npm start`) по умолчанию слушает `127.0.0.1`; LAN-режим требует токен
   `ANOOPLAN_TOKEN`, токен из ссылки сохраняется в session-cookie.
-- `npm audit`: 0 high; 9 moderate — только dev-цепочка ESLint (`minimatch`), в APK не входит.
+- `npm audit`: **0 уязвимостей** на момент релиза 3.3.1.
+
+## Что нового в 3.3.1
+
+Заметки — [RELEASE-NOTES-3.3.1.md](docs/RELEASE-NOTES-3.3.1.md).
+
+- **Новое УГО межэтажного перехода:** на интерактивном плане и в PDF стояк обозначается
+  кружком со стрелкой.
+- **Направление по отметкам этажей:** вверх или вниз; при равных либо неизвестных отметках —
+  нейтральная двойная стрелка.
+- Межэтажный кабель рассчитывается по непрерывной трассе с учётом горизонтальных и вертикальных
+  участков и запасов. Функции из плана 3.4.0 в этот патч не входили.
 
 ## Что нового в 3.3.0
 
@@ -220,11 +231,11 @@ Dev-сервер по умолчанию слушает `127.0.0.1`. Для до
 
 APK — нативная оболочка (WebView) вокруг той же статической сборки, без Gradle:
 
-- `com.anooplan.app`, versionCode 53, версия 3.3.0;
+- `com.anooplan.app`, versionCode 54, версия 3.3.1;
 - ассеты отдаются по origin `https://appassets.local/`, поэтому работают localStorage, IndexedDB
   и `crypto.randomUUID()`;
 - экспорт PDF/XLSX/CSV/`.anooplan` собирается на телефоне и сохраняется через MediaStore;
-- сборка: `npm run build:apk` → `build/AnOOPlan-3.3.0.apk`; инструменты — в `tools/`, без Gradle.
+- сборка: `npm run build:apk` → `build/AnOOPlan-3.3.1.apk`; инструменты — в `tools/`, без Gradle.
 
 ## Документация
 
