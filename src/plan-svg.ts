@@ -3,6 +3,7 @@
 import type { Floor, Project } from './model';
 import { EQUIPMENT_ICON_GLYPHS, equipmentColor, equipmentIcon } from './equipment-icons';
 import { routeColor } from './route-kinds';
+import { riserArrowPath, riserDirection } from './riser-symbol';
 import { dimensionGeometry, dimensionText } from './engine';
 
 const escapeXml = (value: string): string => value.replace(/[<>&"']/g, character => {
@@ -84,9 +85,13 @@ export function buildPlanSvg(project: Project, floor: Floor): string {
         );
       } else {
         const vertex = onFloorA ? segment.a : segment.b;
+        const otherFloorId = onFloorA ? segment.b.floorId : segment.a.floorId;
+        const direction = riserDirection(project, floor.id, otherFloorId);
         risers.push(
-          `<circle cx="${round(vertex.x)}" cy="${round(vertex.y)}" r="${round(casingWidth)}" fill="none" stroke="${color}" stroke-width="${round(routeWidth / 2)}" />` +
-          `<text x="${round(vertex.x + casingWidth)}" y="${round(vertex.y - casingWidth / 2)}" font-size="${round(symbol * 0.7)}" fill="${color}" font-family="sans-serif">↕</text>`,
+          `<g data-riser="${escapeXml(segment.id)}" data-direction="${direction}" fill="none" stroke="${color}" stroke-linecap="round" stroke-linejoin="round">` +
+          `<circle cx="${round(vertex.x)}" cy="${round(vertex.y)}" r="${round(casingWidth)}" stroke-width="${round(routeWidth / 2)}" />` +
+          `<path d="${riserArrowPath(direction, casingWidth)}" stroke-width="${round(routeWidth * 0.65)}" />` +
+          `</g>`,
         );
       }
     }

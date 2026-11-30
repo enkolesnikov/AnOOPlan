@@ -61,6 +61,23 @@ test('межэтажная вертикаль учитывает отметки 
   incomplete(p);
 });
 
+test('автомаршрут и кабель проходят из первого этажа на второй через стояк', () => {
+  const p = fixture();
+  p.routes[0].segments = [
+    segment('s1', vertex('a1', 0, 0, 3), vertex('r1', 50, 0, 3)),
+    segment('riser', vertex('r1', 50, 0, 3), vertex('r2', 50, 0, 1, 'f2')),
+    segment('s2', vertex('r2', 50, 0, 1, 'f2'), vertex('b2', 100, 0, 1, 'f2')),
+  ];
+  p.equipment[0].height = 3;
+  p.equipment[1] = device('b', 100, { height: 1, floorId: 'f2' });
+  p.cables[0].segmentIds = ['s1', 'riser', 's2'];
+  assert.deepEqual(findRoute(p, 'a', 'b').segmentIds, ['s1', 'riser', 's2']);
+  const result = calculateCable(p, p.cables[0]);
+  assert.equal(result.complete, true);
+  close(result.geometry, 12);
+  close(result.total, 12);
+});
+
 test('цепочка обходится в обратном направлении независимо от хранения сегментов', () => {
   const p = fixture();
   p.routes[0].segments = [

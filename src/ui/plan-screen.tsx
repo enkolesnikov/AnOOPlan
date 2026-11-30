@@ -5,6 +5,7 @@ import { pointVisible, segmentVisible, visibleFloorRect } from '../plan-culling'
 import { createUuid } from '../compat';
 import { equipmentColor, equipmentIcon } from '../equipment-icons';
 import { routeColor } from '../route-kinds';
+import { riserArrowPath, riserDirection } from '../riser-symbol';
 import { PlanAccessibilityList } from '../PlanAccessibilityList';
 import { EquipmentSymbol } from './equipment-icon';
 import { areaLabel, number } from './format';
@@ -162,10 +163,14 @@ export function PlanScreen({ ui }: { ui: AppUi }) {
               const chosen = cableSegments.includes(s.id) || cable?.segmentIds.includes(s.id); const selected = selection?.id === r.id;
               if (cull && !selected && !chosen && !segmentVisible(cull, s.a.x, s.a.y, s.b.x, s.b.y, cullPad)) return null;
               const segmentMeters = segmentLength(project, s);
+              const riser = visibleA !== visibleB ? {
+                vertex: visibleA ? s.a : s.b,
+                direction: riserDirection(project, floor.id, visibleA ? s.b.floorId : s.a.floorId),
+              } : null;
               return <g key={s.id} data-object="segment" data-id={s.id} data-route={r.id} className={`route-segment ${chosen ? 'cable-selected' : ''} ${selected ? 'is-selected' : ''}`} style={{ '--route-color': routeColor(r) } as unknown as import('react').CSSProperties} onDoubleClick={e => { if (tool !== 'select') return; e.preventDefault(); e.stopPropagation(); const p = position(e, false); insertVertex(r.id, s.id, p); }} onPointerDown={e => { e.stopPropagation(); if (pinching.current) return; if (tool === 'cable') armTap(e, () => setCableSegments(ids => ids.includes(s.id) ? ids.filter(id => id !== s.id) : [...ids, s.id])); else if (tool === 'route') armTap(e, () => { const p = position(e); setDraft(points => [...points, p]); }); else if (tool === 'select') armTap(e, () => setSelection({ kind: 'route', id: r.id })); }}>
                 <line x1={s.a.x} y1={s.a.y} x2={s.b.x} y2={s.b.y} stroke="transparent" strokeWidth={26 / zoom} />
                 <line x1={s.a.x} y1={s.a.y} x2={s.b.x} y2={s.b.y} strokeWidth={(chosen ? 5 : selected ? 4 : 3) / zoom} className="visible-route" pointerEvents="none" strokeDasharray={!visibleA || !visibleB ? `${7 / zoom} ${4 / zoom}` : undefined} />
-                {(!visibleA || !visibleB) && <g transform={`translate(${s.a.x},${s.a.y})`}><circle r={9 / zoom} fill="white" stroke={routeColor(r)} strokeWidth={2 / zoom} /><text textAnchor="middle" y={4 / zoom} fontSize={12 / zoom} fill={routeColor(r)}>↕</text></g>}
+                {riser && <g data-riser={s.id} data-direction={riser.direction} transform={`translate(${riser.vertex.x},${riser.vertex.y})`} pointerEvents="none"><circle r={9 / zoom} fill="white" stroke={routeColor(r)} strokeWidth={2 / zoom} /><path d={riserArrowPath(riser.direction, 9 / zoom)} fill="none" stroke={routeColor(r)} strokeWidth={1.8 / zoom} strokeLinecap="round" strokeLinejoin="round" /></g>}
                 {(selected || chosen) && <text x={(s.a.x + s.b.x) / 2 + 6 / zoom} y={(s.a.y + s.b.y) / 2 - 7 / zoom} fontSize={11 / zoom} fill="#126e71" className="svg-label">{tool === 'cable' ? cableSegments.indexOf(s.id) + 1 || '' : `${r.number}.${index + 1}${selected && segmentMeters !== null ? ` · ${number(segmentMeters)} м` : ''}`}</text>}
               </g>;
             }))}
